@@ -108,60 +108,89 @@
     }
     .brand-sub:focus { background: var(--primary-soft); }
 
-    /* View Tabs */
-    .view-tabs-wrap {
+    /* Dedicated Full-Width View Tabs Bar */
+    .viewbar {
+      height: 38px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: var(--bg);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      max-width: 420px;
+      padding: 0 14px;
+      gap: 8px;
+      z-index: 35;
+      flex-shrink: 0;
+    }
+    .viewbar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .view-tabs-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 2px 0;
     }
     .view-tab {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      padding: 5px 10px;
+      padding: 5px 12px;
       border-radius: 7px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
       transition: all 0.15s;
       font-family: inherit;
+      flex-shrink: 0;
     }
-    .view-tab:hover { color: var(--text); background: rgba(255,255,255,0.65); }
+    .view-tab:hover { color: var(--text); background: rgba(255,255,255,0.85); border-color: var(--border); }
     .view-tab.active {
       background: var(--surface);
       color: var(--primary);
+      border-color: #bfdbfe;
       box-shadow: var(--shadow-sm);
     }
+    .view-tab .tab-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .view-tab.active .tab-dot { background: var(--primary); }
     .view-tab .tab-close {
       font-size: 12px;
       opacity: 0.45;
-      padding: 0 2px;
+      padding: 0 3px;
       border-radius: 4px;
       line-height: 1;
     }
     .view-tab .tab-close:hover { opacity: 1; background: #fee2e2; color: var(--danger); }
     .view-tab-add {
-      border: none;
-      background: transparent;
-      width: 26px; height: 26px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(255,255,255,0.6);
+      height: 27px;
+      padding: 0 10px;
       border-radius: 7px;
-      font-size: 15px; font-weight: 700;
+      font-size: 12px; font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; gap: 4px;
       flex-shrink: 0;
+      font-family: inherit;
+      transition: all 0.15s;
     }
-    .view-tab-add:hover { background: var(--surface); color: var(--primary); }
+    .view-tab-add:hover { background: var(--surface); color: var(--primary); border-color: var(--primary); }
 
     .toolbar-actions {
       display: flex;
@@ -336,24 +365,36 @@
     .empty-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px; }
     .empty-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Zone Boxes */
+    /* Zone Boxes (backdrop sits behind edges; headers sit above edge strokes so lines pass cleanly underneath) */
     .zone-box {
       position: absolute;
       border-radius: 18px;
       border: 2px dashed;
       padding: 12px 16px;
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
     }
     .zone-box.selected {
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
     }
+    .zone-headers-layer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
     .zone-header-bar {
+      position: absolute;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       pointer-events: auto;
       cursor: grab;
+      padding: 2px 8px 2px 2px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(4px);
     }
     .zone-header-bar:active { cursor: grabbing; }
     .zone-header {
@@ -387,26 +428,26 @@
     .zone-box.selected .zone-resize { opacity: 1; }
 
     .zone-blue { background: rgba(239, 246, 255, 0.6); border-color: #93c5fd; }
-    .zone-blue .zone-header { background: #1d4ed8; color: #fff; }
+    .zone-blue .zone-header, .zone-header-bar.zh-blue .zone-header { background: #1d4ed8; color: #fff; }
     .zone-amber { background: rgba(255, 251, 235, 0.65); border-color: #fcd34d; }
-    .zone-amber .zone-header { background: #b45309; color: #fff; }
+    .zone-amber .zone-header, .zone-header-bar.zh-amber .zone-header { background: #b45309; color: #fff; }
     .zone-purple { background: rgba(245, 243, 255, 0.68); border-color: #c4b5fd; }
-    .zone-purple .zone-header { background: #6d28d9; color: #fff; }
+    .zone-purple .zone-header, .zone-header-bar.zh-purple .zone-header { background: #6d28d9; color: #fff; }
     .zone-feishu { background: rgba(238, 244, 255, 0.72); border-color: #60a5fa; }
-    .zone-feishu .zone-header { background: linear-gradient(135deg, #3370ff, #0ea5e9); color: #fff; }
+    .zone-feishu .zone-header, .zone-header-bar.zh-feishu .zone-header { background: linear-gradient(135deg, #3370ff, #0ea5e9); color: #fff; }
     .zone-green { background: rgba(236, 253, 245, 0.68); border-color: #6ee7b7; }
-    .zone-green .zone-header { background: #047857; color: #fff; }
+    .zone-green .zone-header, .zone-header-bar.zh-green .zone-header { background: #047857; color: #fff; }
     .zone-slate { background: rgba(241, 245, 249, 0.7); border-color: #cbd5e1; }
-    .zone-slate .zone-header { background: #334155; color: #fff; }
+    .zone-slate .zone-header, .zone-header-bar.zh-slate .zone-header { background: #334155; color: #fff; }
 
-    /* SVG Edges Layer */
+    /* SVG Edges Layer (sits beneath Zone headers & Node cards so lines never slice over titles) */
     .edges-svg {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       overflow: visible;
       pointer-events: none;
-      z-index: 4;
+      z-index: 3;
     }
     .edge-hit {
       fill: none;
@@ -579,6 +620,22 @@
       padding: 2px 7px; border-radius: 6px;
       background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
     }
+    /* Theme-aware automatic tag colors */
+    .theme-blue .node-tag { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .theme-amber .node-tag { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .theme-feishu .node-tag { background: #eef4ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .theme-purple .node-tag { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .theme-green .node-tag { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .theme-danger .node-tag { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .theme-slate .node-tag { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    /* Optional per-tag explicit color overrides (tagText:color) */
+    .node-card .node-tag.tag-blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .node-card .node-tag.tag-cyan { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .node-card .node-tag.tag-green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .node-card .node-tag.tag-amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .node-card .node-tag.tag-purple { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .node-card .node-tag.tag-red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .node-card .node-tag.tag-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
 
     /* Right Inspector Panel */
     .inspector {
@@ -674,7 +731,7 @@
     }
     .connect-banner.visible { display: flex; }
 
-    /* Transient Hint ONLY for first 2.5s of Fullscreen Presentation */
+    /* Transient Hint ONLY briefly on fullscreen enter or view switch */
     .present-hint {
       position: fixed;
       top: 18px; left: 50%; transform: translateX(-50%);
@@ -686,11 +743,58 @@
       font-weight: 600;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
       z-index: 999;
       white-space: nowrap;
     }
     .present-hint.show { opacity: 1; }
+
+    /* Auto-Hide Bottom Edge View Switcher Dock (only revealed when mouse touches bottom edge in fullscreen) */
+    .present-dock {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translate(-50%, 18px);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 10px;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 998;
+      max-width: calc(100vw - 32px);
+      overflow-x: auto;
+    }
+    body.presenting .present-dock { display: flex; }
+    body.presenting .present-dock.revealed {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .pd-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background 0.14s, color 0.14s;
+    }
+    .pd-btn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+    .pd-btn.active { background: #3370ff; color: #fff; }
+    .pd-btn.exit { background: rgba(239, 68, 68, 0.85); color: #fff; }
+    .pd-btn.exit:hover { background: #dc2626; }
+    .pd-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
 
     /* Modal */
     .modal-backdrop {
@@ -752,6 +856,7 @@
 
     /* Zero-Occlusion Fullscreen Presentation Mode */
     body.presenting .topbar,
+    body.presenting .viewbar,
     body.presenting .inspector,
     body.presenting .canvas-controls,
     body.presenting .connect-banner,
@@ -780,8 +885,6 @@
         <div class="brand-sub" id="docSub" contenteditable="true" spellcheck="false" title="点击修改副标题">自由编排业务流程、系统架构与信息流</div>
       </div>
     </div>
-
-    <div class="view-tabs-wrap" id="viewTabsWrap"></div>
 
     <div class="toolbar-actions">
       <button class="btn btn-icon" id="btnUndo" title="撤销 (Ctrl+Z)">↶</button>
@@ -841,6 +944,12 @@
     </div>
   </header>
 
+  <!-- Dedicated Full-Width View Tabs Bar -->
+  <nav class="viewbar" aria-label="视图页签栏">
+    <span class="viewbar-label">视图页：</span>
+    <div class="view-tabs-wrap" id="viewTabsWrap"></div>
+  </nav>
+
   <!-- Main Workspace -->
   <div class="workspace">
     <div class="canvas-viewport" id="viewport">
@@ -864,6 +973,7 @@
       <div class="canvas-stage" id="stage">
         <div id="zonesLayer"></div>
         <svg class="edges-svg" id="edgesSvg"></svg>
+        <div class="zone-headers-layer" id="zoneHeadersLayer"></div>
         <div class="nodes-layer" id="nodesLayer"></div>
       </div>
 
@@ -887,8 +997,9 @@
   </div>
 </div>
 
-<!-- Transient Fullscreen Hint -->
-<div class="present-hint" id="presentHint">全屏演示模式：滚轮缩放 · 拖拽移动 · 双击空白或按 0 重置视图 · Esc 退出</div>
+<!-- Transient Fullscreen Hint & Auto-Hide Edge Switcher -->
+<div class="present-hint" id="presentHint">全屏演示：←/→ 或 1-9 切页 · 滚轮缩放 · 拖拽移动 · 鼠标贴底呼出切页条 · 0 重置 · Esc 退出</div>
+<div class="present-dock" id="presentDock"></div>
 
 <!-- Modal -->
 <div class="modal-backdrop" id="modalBackdrop">
@@ -1043,6 +1154,7 @@
   const viewport = document.getElementById('viewport');
   const stage = document.getElementById('stage');
   const zonesLayer = document.getElementById('zonesLayer');
+  const zoneHeadersLayer = document.getElementById('zoneHeadersLayer');
   const edgesSvg = document.getElementById('edgesSvg');
   const nodesLayer = document.getElementById('nodesLayer');
   const viewTabsWrap = document.getElementById('viewTabsWrap');
@@ -1061,6 +1173,7 @@
   const brandBadgeEl = document.getElementById('brandBadge');
   const exportMenu = document.getElementById('exportMenu');
   const presentHint = document.getElementById('presentHint');
+  const presentDock = document.getElementById('presentDock');
   const toastEl = document.getElementById('toast');
   const jsonFileInput = document.getElementById('jsonFileInput');
 
@@ -1081,6 +1194,13 @@
     return String(str ?? '')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function parseTag(raw) {
+    const s = String(raw || '').trim();
+    const m = s.match(/^(.*?)[:：](blue|cyan|green|amber|purple|red|slate)$/i);
+    if (m && m[1].trim()) return { text: m[1].trim(), color: m[2].toLowerCase() };
+    return { text: s, color: '' };
   }
 
   function applyTransform() {
@@ -1148,7 +1268,7 @@
     state.views.forEach(v => {
       const btn = document.createElement('button');
       btn.className = `view-tab ${v.id === state.activeViewId ? 'active' : ''}`;
-      btn.innerHTML = `<span>${escapeHtml(v.name)}</span>${state.views.length > 1 ? '<span class="tab-close" title="删除视图">×</span>' : ''}`;
+      btn.innerHTML = `<span class="tab-dot"></span><span>${escapeHtml(v.name)}</span>${state.views.length > 1 ? '<span class="tab-close" title="删除视图">×</span>' : ''}`;
       btn.addEventListener('click', (e) => {
         if (e.target.classList.contains('tab-close')) {
           e.stopPropagation();
@@ -1181,7 +1301,7 @@
 
     const addBtn = document.createElement('button');
     addBtn.className = 'view-tab-add';
-    addBtn.textContent = '+';
+    addBtn.textContent = '＋ 新建视图';
     addBtn.title = '新建视图页';
     addBtn.addEventListener('click', () => {
       pushHistory();
@@ -1197,6 +1317,7 @@
   function renderZones() {
     const view = currentView();
     zonesLayer.innerHTML = '';
+    zoneHeadersLayer.innerHTML = '';
     view.zones.forEach(z => {
       const el = document.createElement('div');
       el.className = `zone-box zone-${z.theme || 'blue'} ${selectedType === 'zone' && selectedId === z.id ? 'selected' : ''}`;
@@ -1205,15 +1326,28 @@
       el.style.top = `${z.y}px`;
       el.style.width = `${z.w}px`;
       el.style.height = `${z.h}px`;
-      el.innerHTML = `
-        <div class="zone-header-bar">
-          <span class="zone-header">${escapeHtml(z.title || '分组区域')}</span>
-          ${z.subtitle ? `<span class="zone-sub">${escapeHtml(z.subtitle)}</span>` : ''}
-        </div>
-        <div class="zone-resize" title="拖拽调整区域大小"></div>
-      `;
+      el.innerHTML = `<div class="zone-resize" title="拖拽调整区域大小"></div>`;
 
-      const headerBar = el.querySelector('.zone-header-bar');
+      const resizeEl = el.querySelector('.zone-resize');
+      resizeEl.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || presenting) return;
+        e.stopPropagation();
+        pushHistory();
+        resizeZone = z;
+        pointerStart = screenToStage(e.clientX, e.clientY);
+        zoneStartRect = { x: z.x, y: z.y, w: z.w, h: z.h };
+      });
+      zonesLayer.appendChild(el);
+
+      const headerBar = document.createElement('div');
+      headerBar.className = `zone-header-bar zh-${z.theme || 'blue'}`;
+      headerBar.dataset.zoneHeaderId = z.id;
+      headerBar.style.left = `${z.x + 14}px`;
+      headerBar.style.top = `${z.y + 10}px`;
+      headerBar.innerHTML = `
+        <span class="zone-header">${escapeHtml(z.title || '分组区域')}</span>
+        ${z.subtitle ? `<span class="zone-sub">${escapeHtml(z.subtitle)}</span>` : ''}
+      `;
       headerBar.addEventListener('mousedown', (e) => {
         if (e.button !== 0 || presenting || connectMode) return;
         e.stopPropagation();
@@ -1228,18 +1362,7 @@
         selectedType = 'zone'; selectedId = z.id;
         renderZones(); renderNodes(); renderEdges(); renderInspector();
       });
-
-      const resizeEl = el.querySelector('.zone-resize');
-      resizeEl.addEventListener('mousedown', (e) => {
-        if (e.button !== 0 || presenting) return;
-        e.stopPropagation();
-        pushHistory();
-        resizeZone = z;
-        pointerStart = screenToStage(e.clientX, e.clientY);
-        zoneStartRect = { x: z.x, y: z.y, w: z.w, h: z.h };
-      });
-
-      zonesLayer.appendChild(el);
+      zoneHeadersLayer.appendChild(headerBar);
     });
   }
 
@@ -1257,7 +1380,10 @@
       el.style.width = `${node.w || 260}px`;
       el.style.minHeight = `${node.h || 80}px`;
 
-      const tagsHtml = (node.tags || []).map(t => `<span class="node-tag">${escapeHtml(t)}</span>`).join('');
+      const tagsHtml = (node.tags || []).map(t => {
+        const pt = parseTag(t);
+        return `<span class="node-tag${pt.color ? ' tag-' + pt.color : ''}">${escapeHtml(pt.text)}</span>`;
+      }).join('');
       const hasTopRow = node.role || node.carrier;
 
       el.innerHTML = `
@@ -1343,9 +1469,19 @@
         ? { x1: a.x + a.w, y1: acy, x2: b.x, y2: bcy }
         : { x1: a.x, y1: acy, x2: b.x + b.w, y2: bcy };
     }
+    let x1 = acx + offsetX, x2 = bcx + offsetX;
+    if (offsetX === 0) {
+      const ovL = Math.max(a.x + 16, b.x + 16);
+      const ovR = Math.min(a.x + a.w - 16, b.x + b.w - 16);
+      if (ovR - ovL >= 24) {
+        const sharedX = Math.round((ovL + ovR) / 2);
+        x1 = sharedX;
+        x2 = sharedX;
+      }
+    }
     return dy >= 0
-      ? { x1: acx + offsetX, y1: a.y + a.h, x2: bcx + offsetX, y2: b.y }
-      : { x1: acx + offsetX, y1: a.y, x2: bcx + offsetX, y2: b.y + b.h };
+      ? { x1, y1: a.y + a.h, x2, y2: b.y }
+      : { x1, y1: a.y, x2, y2: b.y + b.h };
   }
 
   function computeEdgeGeometry(fromNode, toNode, edge) {
@@ -1562,8 +1698,8 @@
           <input class="form-control" id="f_badgeText" value="${escapeHtml(node.badgeText || '')}" placeholder="如：⊗ 拟取消 / 合并" />
         </div>` : ''}
         <div class="form-group">
-          <label>标签（逗号分隔）</label>
-          <input class="form-control" id="f_tags" value="${escapeHtml((node.tags || []).join(', '))}" placeholder="标签1, 标签2" />
+          <label>标签（逗号分隔，可加 :cyan / :green / :purple / :amber / :red 单独上色）</label>
+          <input class="form-control" id="f_tags" value="${escapeHtml((node.tags || []).join(', '))}" placeholder="例如：#2号车间:cyan, 灭菌计划:purple" />
         </div>
         <div class="form-group">
           <label>详细备注（导出 Markdown 时完整保留）</label>
@@ -1902,6 +2038,8 @@
       dragZone.y = Math.round((zoneStartRect.y + pt.y - pointerStart.y) / 4) * 4;
       const el = zonesLayer.querySelector(`.zone-box[data-zone-id="${CSS.escape(dragZone.id)}"]`);
       if (el) { el.style.left = `${dragZone.x}px`; el.style.top = `${dragZone.y}px`; }
+      const hdr = zoneHeadersLayer.querySelector(`.zone-header-bar[data-zone-header-id="${CSS.escape(dragZone.id)}"]`);
+      if (hdr) { hdr.style.left = `${dragZone.x + 14}px`; hdr.style.top = `${dragZone.y + 10}px`; }
       return;
     }
     if (resizeZone) {
@@ -1969,13 +2107,83 @@
 
   /* ======================== IMMERSIVE FULLSCREEN PRESENTATION ======================== */
   let hintTimer = null;
+  function flashPresentHint(text, ms = 1600) {
+    presentHint.textContent = text;
+    presentHint.classList.add('show');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => presentHint.classList.remove('show'), ms);
+  }
+
+  function renderPresentDock() {
+    if (!presenting) { presentDock.innerHTML = ''; return; }
+    const curIdx = state.views.findIndex(v => v.id === state.activeViewId);
+    let html = '';
+    if (state.views.length > 1) {
+      html += `<button class="pd-btn" data-pd-nav="-1" title="上一页 (←)">‹</button>`;
+      state.views.forEach((v, i) => {
+        html += `<button class="pd-btn ${i === curIdx ? 'active' : ''}" data-pd-idx="${i}">${i + 1}. ${escapeHtml(v.name)}</button>`;
+      });
+      html += `<button class="pd-btn" data-pd-nav="1" title="下一页 (→)">›</button>`;
+      html += `<span class="pd-sep"></span>`;
+    }
+    html += `<button class="pd-btn" data-pd-fit="1" title="重置视图 (0)">适应画面</button>`;
+    html += `<button class="pd-btn exit" data-pd-exit="1" title="退出全屏 (Esc)">退出</button>`;
+    presentDock.innerHTML = html;
+
+    presentDock.querySelectorAll('[data-pd-idx]').forEach(btn => {
+      btn.addEventListener('click', () => switchPresentView(Number(btn.dataset.pdIdx)));
+    });
+    presentDock.querySelectorAll('[data-pd-nav]').forEach(btn => {
+      btn.addEventListener('click', () => stepPresentView(Number(btn.dataset.pdNav)));
+    });
+    const fitBtn = presentDock.querySelector('[data-pd-fit]');
+    if (fitBtn) fitBtn.addEventListener('click', fitToViewport);
+    const exitBtn = presentDock.querySelector('[data-pd-exit]');
+    if (exitBtn) exitBtn.addEventListener('click', exitPresentation);
+  }
+
+  function switchPresentView(targetIdx) {
+    if (targetIdx < 0 || targetIdx >= state.views.length) return;
+    const nextView = state.views[targetIdx];
+    if (!nextView) return;
+    state.activeViewId = nextView.id;
+    selectedType = null; selectedId = null;
+    persistState();
+    renderAll();
+    renderPresentDock();
+    setTimeout(fitToViewport, 30);
+    flashPresentHint(`${targetIdx + 1} / ${state.views.length} · ${nextView.name}`, 1500);
+  }
+
+  function stepPresentView(delta) {
+    if (state.views.length <= 1) return;
+    const curIdx = state.views.findIndex(v => v.id === state.activeViewId);
+    const nextIdx = curIdx + delta;
+    if (nextIdx < 0) { flashPresentHint('已是第一页', 1100); return; }
+    if (nextIdx >= state.views.length) { flashPresentHint('已是最后一页', 1100); return; }
+    switchPresentView(nextIdx);
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    if (!presenting) return;
+    const nearBottom = e.clientY >= window.innerHeight - 44;
+    const onDock = Boolean(e.target && e.target.closest && e.target.closest('#presentDock'));
+    if (nearBottom || onDock) {
+      presentDock.classList.add('revealed');
+    } else if (e.clientY < window.innerHeight - 86) {
+      presentDock.classList.remove('revealed');
+    }
+  });
+
   function enterPresentation() {
     presenting = true;
     setConnectMode(false);
     closeExportMenu();
     selectedType = null; selectedId = null;
     document.body.classList.add('presenting');
+    presentDock.classList.remove('revealed');
     renderAll();
+    renderPresentDock();
 
     try {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
@@ -1985,15 +2193,17 @@
 
     setTimeout(fitToViewport, 80);
 
-    presentHint.classList.add('show');
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => presentHint.classList.remove('show'), 2600);
+    const hintMsg = state.views.length > 1
+      ? '全屏演示：←/→ 或 1-9 切页 · 鼠标贴底呼出切页条 · 滚轮缩放 · 拖拽移动 · 0 重置 · Esc 退出'
+      : '全屏演示：滚轮缩放 · 拖拽移动 · 双击空白或按 0 重置视图 · Esc 退出';
+    flashPresentHint(hintMsg, 2600);
   }
 
   function exitPresentation() {
     if (!presenting) return;
     presenting = false;
     presentHint.classList.remove('show');
+    presentDock.classList.remove('revealed');
     document.body.classList.remove('presenting');
     try {
       if (document.fullscreenElement && document.exitFullscreen) {
@@ -2001,6 +2211,7 @@
       }
     } catch {}
     renderAll();
+    renderPresentDock();
     setTimeout(fitToViewport, 80);
   }
 
@@ -2008,8 +2219,10 @@
     if (!document.fullscreenElement && presenting) {
       presenting = false;
       presentHint.classList.remove('show');
+      presentDock.classList.remove('revealed');
       document.body.classList.remove('presenting');
       renderAll();
+      renderPresentDock();
       setTimeout(fitToViewport, 80);
     } else if (document.fullscreenElement && presenting) {
       setTimeout(fitToViewport, 80);
@@ -2106,7 +2319,7 @@
     if (n.role) parts.push(`[${cleanTxt(n.role)}]`);
     const badge = (n.theme === 'danger' && n.badgeText) ? ` ${cleanTxt(n.badgeText)}` : '';
     parts.push(`<b>${cleanTxt(n.title)}${badge}</b>`);
-    if (n.tags && n.tags.length) parts.push(`<i>${cleanTxt(n.tags.join(' · '))}</i>`);
+    if (n.tags && n.tags.length) parts.push(`<i>${cleanTxt(n.tags.map(t => parseTag(t).text).join(' · '))}</i>`);
     return parts.join('<br/>');
   }
 
@@ -2141,7 +2354,7 @@
         view.nodes.forEach(n => {
           const esc = s => String(s || '-').replace(/\|/g, '\\|').replace(/\n/g, ' ');
           const desc = [n.subtitle, n.notes].filter(Boolean).join('；') || '-';
-          out.push(`| **${esc(n.title)}** | ${esc(n.role)} | ${esc(n.carrier || n.badgeText)} | ${esc((n.tags||[]).join('、'))} | ${esc(desc)} |`);
+          out.push(`| **${esc(n.title)}** | ${esc(n.role)} | ${esc(n.carrier || n.badgeText)} | ${esc((n.tags||[]).map(t => parseTag(t).text).join('、'))} | ${esc(desc)} |`);
         });
         out.push('');
       }
@@ -2182,19 +2395,28 @@
     };
 
     let body = `<rect x="${minX}" y="${minY}" width="${w}" height="${h}" fill="#f8fafc"/>`;
+    // Layer 1: Zone backdrops
     view.zones.forEach(z => {
-      const [bg, bd, hd] = zColors[z.theme] || zColors.blue;
-      body += `
-        <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="16" fill="${bg}" stroke="${bd}" stroke-width="2" stroke-dasharray="7 5"/>
-        <rect x="${z.x + 14}" y="${z.y + 12}" width="${Math.min(z.w - 28, Math.max(80, (z.title||'').length * 14 + 28))}" height="26" rx="13" fill="${hd}"/>
-        <text x="${z.x + 26}" y="${z.y + 29}" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">${escapeHtml(z.title || '')}</text>
-      `;
+      const [bg, bd] = zColors[z.theme] || zColors.blue;
+      body += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="16" fill="${bg}" stroke="${bd}" stroke-width="2" stroke-dasharray="7 5"/>`;
     });
 
+    // Layer 2: Edge strokes (behind zone headers so crossing lines never slice over titles)
     body += edgesSvg.innerHTML
       .replace(/<foreignObject[\s\S]*?<\/foreignObject>/g, '')
       .replace(/<circle[^>]*class="edge-ctrl-handle"[^>]*>[\s\S]*?<\/circle>/g, '')
       .replace(/<path[^>]*class="edge-ctrl-guide"[^>]*\/>/g, '');
+
+    // Layer 3: Zone headers above edge strokes
+    view.zones.forEach(z => {
+      const [, , hd] = zColors[z.theme] || zColors.blue;
+      const hw = Math.min(z.w - 28, Math.max(80, (z.title || '').length * 14 + 28));
+      body += `
+        <rect x="${z.x + 12}" y="${z.y + 10}" width="${hw + 4}" height="30" rx="15" fill="#f8fafc" fill-opacity="0.9"/>
+        <rect x="${z.x + 14}" y="${z.y + 12}" width="${hw}" height="26" rx="13" fill="${hd}"/>
+        <text x="${z.x + 26}" y="${z.y + 29}" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">${escapeHtml(z.title || '')}</text>
+      `;
+    });
 
     const nm = new Map(view.nodes.map(n => [n.id, n]));
     view.edges.forEach(ed => {
@@ -2218,7 +2440,7 @@
         <rect x="${r.x}" y="${r.y}" width="6" height="${r.h}" rx="3" fill="${accent}"/>
         ${n.role ? `<text x="${r.x + 16}" y="${r.y + 22}" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="${accent}">${escapeHtml(n.role)}</text>` : ''}
         <text x="${r.x + 16}" y="${r.y + (n.role ? 44 : 34)}" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="800" fill="#0f172a">${escapeHtml(n.title || '')}</text>
-        ${(n.tags && n.tags.length) ? `<text x="${r.x + 16}" y="${r.y + (n.role ? 64 : 56)}" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">${escapeHtml(n.tags.join(' · '))}</text>` : ''}
+        ${(n.tags && n.tags.length) ? `<text x="${r.x + 16}" y="${r.y + (n.role ? 64 : 56)}" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">${escapeHtml(n.tags.map(t => parseTag(t).text).join(' · '))}</text>` : ''}
       `;
       if (n.theme === 'danger' && n.badgeText) {
         const bw = Math.max(76, n.badgeText.length * 11 + 20);
@@ -2238,7 +2460,7 @@
     persistState();
 
     const clone = document.documentElement.cloneNode(true);
-    ['zonesLayer', 'edgesSvg', 'nodesLayer', 'inspectorBody', 'modalFooter', 'viewTabsWrap'].forEach(id => {
+    ['zonesLayer', 'zoneHeadersLayer', 'edgesSvg', 'nodesLayer', 'inspectorBody', 'modalFooter', 'viewTabsWrap', 'presentDock'].forEach(id => {
       const el = clone.querySelector('#' + id);
       if (el) el.innerHTML = '';
     });
@@ -2248,6 +2470,8 @@
     if (bodyEl) bodyEl.classList.remove('presenting');
     ['modalBackdrop', 'exportMenu'].forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.remove('open'); });
     ['toast', 'presentHint'].forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.remove('show'); });
+    const pd = clone.querySelector('#presentDock');
+    if (pd) pd.classList.remove('revealed');
     ['connectBanner', 'emptyGuide'].forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.remove('visible'); });
 
     let embedEl = clone.querySelector('#embeddedState');
@@ -2450,7 +2674,10 @@
     if (typing) return;
 
     if (presenting) {
-      if (e.key === '0' || e.key.toLowerCase() === 'r') { e.preventDefault(); fitToViewport(); }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stepPresentView(1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); stepPresentView(-1); }
+      else if (/^[1-9]$/.test(e.key)) { e.preventDefault(); switchPresentView(Number(e.key) - 1); }
+      else if (e.key === '0' || e.key.toLowerCase() === 'r') { e.preventDefault(); fitToViewport(); }
       else if (e.key === '=' || e.key === '+') { e.preventDefault(); scale = Math.min(2.6, scale * 1.15); applyTransform(); }
       else if (e.key === '-') { e.preventDefault(); scale = Math.max(0.25, scale / 1.15); applyTransform(); }
       return;
