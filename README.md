@@ -1,5 +1,7 @@
 # Interactive Flow Canvas（交互式流程画板构建器）
 
+[简体中文](./README.md) | [English](./README.en.md)
+
 一套**零依赖、单文件、可编辑、可扩展、可无遮挡全屏演示**的交互式流程画板 HTML 模板与标准化 AI Skill。
 
 适用于业务流程图、白板数字化、系统架构图、泳道图、As-Is / To-Be 线上迁移蓝图等可视化建模场景。
