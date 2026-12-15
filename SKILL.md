@@ -156,7 +156,7 @@ description: >-
 
 - **GitHub 仓库**：`https://github.com/WildPYPi/interactive-flow-canvas`
 - **本地主仓库目录**：`~/.gemini/config/skills/interactive-flow-canvas`
-- **同步触发规则**：每当对本 Skill 本身（包括 `SKILL.md`、`resources/flow-canvas-template.html`、`references/schema-and-examples.md` 或 `README.md`）完成**确定性更改**时：
-  1. 同步更新 `portable/interactive-flow-canvas-skill.md` 与本地便携副本（若存在），保持内容完全一致。
+- **同步触发规则**：每当对本 Skill 本身（包括 `SKILL.md`、`src/` 源码、`references/schema-and-examples.md` 或 `README*.md`）完成**确定性更改**时：
+  1. 运行 `node scripts/build.js`，自动从 `src/` 重新打包单文件模板 `resources/flow-canvas-template.html` 并更新 `portable/interactive-flow-canvas-skill.md`（如有本地便携副本也同步更新）。
   2. 向用户简要列出本次改动摘要，**明确询问用户是否同意同步推送到 GitHub**。
   3. **只有在获得用户明确同意后**，才执行 `git add`、`git commit` 与 `git push`；严禁未经同意自动推送。

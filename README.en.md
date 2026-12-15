@@ -36,15 +36,23 @@ Designed for business process maps, whiteboard digitization, system architecture
 ```text
 interactive-flow-canvas/
 ├── SKILL.md                                 # Standard Agent Skill instructions & sync policy
-├── README.md                                # Documentation (Chinese)
-├── README.en.md                             # Documentation (English)
+├── README.md / README.en.md                 # Bilingual documentation (Chinese / English)
+├── .gitattributes                           # GitHub Linguist configuration for accurate language stats
+├── src/                                     # Modular source files (primary edit entry)
+│   ├── index.html                           # Page structure skeleton
+│   ├── canvas.css                           # Styling, theme palettes, and fullscreen rules
+│   └── canvas.js                            # Core canvas engine & 5-in-1 exporters
+├── scripts/
+│   └── build.js                             # Zero-dependency bundler for single-file template & portable skill
 ├── references/
 │   └── schema-and-examples.md               # Full JSON Schema & anti-overlap layout formulas
 ├── resources/
-│   └── flow-canvas-template.html            # Clean, blank reusable interactive HTML canvas engine
+│   └── flow-canvas-template.html            # Built standalone single-file HTML canvas template
 └── portable/
-    └── interactive-flow-canvas-skill.md     # Single-file portable Skill spec for any web AI
+    └── interactive-flow-canvas-skill.md     # Built single-file portable Skill spec for any web AI
 ```
+
+After editing files in `src/` or documentation, run `node scripts/build.js` to rebuild the standalone template and validate syntax.
 
 ---
 

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交互式流程画板 · 可复用可视化模板</title>
+  <script id="embeddedState" type="application/json"></script>
+  <link rel="stylesheet" href="./canvas.css" />
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandBadge">FC</div>
+      <div class="brand-text">
+        <div class="brand-title" id="docTitle" contenteditable="true" spellcheck="false" title="点击修改画板标题">交互式流程画板</div>
+        <div class="brand-sub" id="docSub" contenteditable="true" spellcheck="false" title="点击修改副标题">自由编排业务流程、系统架构与信息流</div>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn btn-icon" id="btnUndo" title="撤销 (Ctrl+Z)">↶</button>
+      <button class="btn btn-icon" id="btnRedo" title="重做 (Ctrl+Y)">↷</button>
+      <div class="divider"></div>
+      <button class="btn" id="btnAddNode" title="在画布中心新增节点（也可双击画布空白处）">＋ 节点</button>
+      <button class="btn" id="btnAddZone" title="新增泳道/分组区域">▢ 区域</button>
+      <button class="btn" id="btnConnectMode" title="点击两个节点建立连线">🔗 连线</button>
+      <div class="divider"></div>
+
+      <!-- Unified Export Dropdown -->
+      <div class="export-wrap" id="exportWrap">
+        <button class="btn" id="btnExportMenu">📤 导出 ▾</button>
+        <div class="export-menu" id="exportMenu">
+          <div class="export-menu-header">保存与导出格式</div>
+          <button class="export-item featured" data-export="html">
+            <span class="export-ico">💾</span>
+            <span class="export-meta">
+              <strong>保存独立新版 HTML (.html)</strong>
+              <span>打包当前所有修改，双击直开或发给同事 (Ctrl+S)</span>
+            </span>
+          </button>
+          <div class="export-sep"></div>
+          <button class="export-item" data-export="markdown">
+            <span class="export-ico">📝</span>
+            <span class="export-meta">
+              <strong>Markdown 文档 (.md)</strong>
+              <span>含结构化节点表、备注与内嵌 Mermaid 代码块</span>
+            </span>
+          </button>
+          <button class="export-item" data-export="mermaid">
+            <span class="export-ico">🔀</span>
+            <span class="export-meta">
+              <strong>Mermaid 源码 (.mmd)</strong>
+              <span>可直接粘贴至飞书文档 / Notion / GitHub</span>
+            </span>
+          </button>
+          <button class="export-item" data-export="svg">
+            <span class="export-ico">🖼️</span>
+            <span class="export-meta">
+              <strong>高清 SVG 矢量图 (.svg)</strong>
+              <span>保留布局与连线拐点，适合嵌入 PPT / 文档</span>
+            </span>
+          </button>
+          <div class="export-sep"></div>
+          <button class="export-item" data-export="json">
+            <span class="export-ico">📦</span>
+            <span class="export-meta">
+              <strong>JSON 存档 / 导入 (.json)</strong>
+              <span>备份纯数据，或导入 AI / 同事生成的 JSON</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnPresent" title="进入无遮挡全屏演示模式">⛶ 全屏演示</button>
+    </div>
+  </header>
+
+  <!-- Dedicated Full-Width View Tabs Bar -->
+  <nav class="viewbar" aria-label="视图页签栏">
+    <span class="viewbar-label">视图页：</span>
+    <div class="view-tabs-wrap" id="viewTabsWrap"></div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <div class="canvas-viewport" id="viewport">
+      <div class="connect-banner" id="connectBanner">
+        <span id="connectHint">连线模式：请先点击【起点节点】，再点击【终点节点】</span>
+        <button class="btn btn-sm" id="btnExitConnect">退出连线</button>
+      </div>
+
+      <div class="empty-guide" id="emptyGuide">
+        <div class="empty-card">
+          <h3>空白流程画板已就绪</h3>
+          <p>双击画布任意空白处即可新建节点；点击节点可拖拽排版、双击直接改字；选中连线可拖动蓝色圆点自由调节拐点弯曲度。</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" id="btnEmptyAddNode">＋ 添加第一个节点</button>
+            <button class="btn" id="btnEmptyAddZone">▢ 添加分组区域</button>
+            <button class="btn" id="btnEmptyImportJson">📦 导入 JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="stage">
+        <div id="zonesLayer"></div>
+        <svg class="edges-svg" id="edgesSvg"></svg>
+        <div class="zone-headers-layer" id="zoneHeadersLayer"></div>
+        <div class="nodes-layer" id="nodesLayer"></div>
+      </div>
+
+      <div class="canvas-controls">
+        <button class="btn btn-sm" id="btnZoomOut" title="缩小">－</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button class="btn btn-sm" id="btnZoomIn" title="放大">＋</button>
+        <button class="btn btn-sm" id="btnFit" title="适应画面 (0)">适应画面</button>
+        <button class="btn btn-sm" id="btnClearView" title="清空当前视图">清空视图</button>
+      </div>
+    </div>
+
+    <!-- Right Inspector -->
+    <aside class="inspector" id="inspector">
+      <div class="inspector-header">
+        <h2 id="inspectorTitle">画板概览</h2>
+        <button class="btn btn-sm" id="btnCloseSelect" style="display:none">返回概览</button>
+      </div>
+      <div class="inspector-body" id="inspectorBody"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- Transient Fullscreen Hint & Auto-Hide Edge Switcher -->
+<div class="present-hint" id="presentHint">全屏演示：←/→ 或 1-9 切页 · 滚轮缩放 · 拖拽移动 · 鼠标贴底呼出切页条 · 0 重置 · Esc 退出</div>
+<div class="present-dock" id="presentDock"></div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">导出</h3>
+      <button class="btn btn-sm" id="btnCloseModal">关闭</button>
+    </div>
+    <div class="modal-body">
+      <p id="modalSubtitle" style="font-size:12.5px;color:var(--text-muted);line-height:1.5;"></p>
+      <textarea class="code-area" id="modalCode"></textarea>
+    </div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" />
+<div class="toast" id="toast"></div>
+
+<script src="./canvas.js"></script>
+</body>
+</html>

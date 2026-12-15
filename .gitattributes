@@ -1,0 +1,3 @@
+# Mark bundled artifacts as generated so GitHub Linguist reports true source languages (JavaScript / CSS / HTML)
+resources/flow-canvas-template.html linguist-generated=true
+portable/interactive-flow-canvas-skill.md linguist-generated=true

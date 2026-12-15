@@ -32,14 +32,23 @@
 ```text
 interactive-flow-canvas/
 ├── SKILL.md                                 # Antigravity / Agent 标准 Skill 主指令
-├── README.md                                # 项目说明
+├── README.md / README.en.md                 # 中英文项目说明
+├── .gitattributes                           # GitHub Linguist 源码语言识别配置
+├── src/                                     # 模块化源码（编辑入口）
+│   ├── index.html                           # 页面结构骨架
+│   ├── canvas.css                           # 样式、主题配色与全屏布局
+│   └── canvas.js                            # 核心交互引擎与 5 合 1 导出器
+├── scripts/
+│   └── build.js                             # 零依赖打包脚本（构建单文件模板与便携 Skill）
 ├── references/
 │   └── schema-and-examples.md               # 标准 JSON Schema 与防重叠排版公式
 ├── resources/
-│   └── flow-canvas-template.html            # 纯净空白可复用交互画板模板
+│   └── flow-canvas-template.html            # 自动打包生成的单文件纯净画板模板
 └── portable/
-    └── interactive-flow-canvas-skill.md     # 合并版单文件 Skill（适合直接发给任意网页 AI）
+    └── interactive-flow-canvas-skill.md     # 自动合并生成的跨 AI 单文件 Skill
 ```
+
+修改 `src/` 源码或文档后，运行 `node scripts/build.js` 即可一键重新生成单文件模板并校验语法。
 
 ---
 
